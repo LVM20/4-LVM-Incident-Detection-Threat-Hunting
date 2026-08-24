@@ -111,11 +111,25 @@ Essa abordagem permitiu reconstruir cadeias de execução e analisar o contexto 
 
 Durante o projeto foram desenvolvidos **10 cenários práticos de Threat Hunting e detecção**.
 
-### Caso 01 — Investigação inicial
+### Caso 01 — Criação de Conta e Elevação de Privilégio
 
-Validação da capacidade de monitoramento do ambiente e análise inicial da telemetria dos endpoints.
+Investigação realizada no **PC-TI**, envolvendo o usuário `Administrador`.
 
----
+Foi criada a conta `test.hunt` e posteriormente realizada sua inclusão no grupo local **Administradores**.
+
+Foram analisados:
+
+```text
+Administrador
+    ↓
+net.exe
+    ↓
+net1.exe
+    ↓
+Event ID 4720 — Conta criada
+    ↓
+Event ID 4732 — Administradores
+```
 
 ### Caso 02 — Execução de Comandos e Reconhecimento via PowerShell
 
